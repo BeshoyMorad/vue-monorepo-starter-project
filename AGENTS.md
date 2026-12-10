@@ -24,7 +24,6 @@ pnpm workspace + Turborepo. Apps: `base-template` (Vue 3 SPA, `src/modules/`), `
 - **Packages stay SSR-safe and app-agnostic.** `packages/core` must not import `@workspace/ui`, an app alias (`@/`), or an app's i18n instance; `packages/ui` and `packages/core` touch no browser globals at module scope. `packages/core` is `"sideEffects": false`; `packages/ui` declares `["**/*.css"]` so its styles survive tree-shaking.
 - `apps/domain-driven` follows the domain layering: `app → domains → core → shared`; a domain never imports another domain.
 - Move code into a package only when a second app needs it. When it moves, update every app that had a copy.
-- Known leak (do not copy): `packages/core/src/composables/useFormMedia.ts` imports `@/types/media`, an app alias.
 
 ## Golden rule: reuse before you write
 

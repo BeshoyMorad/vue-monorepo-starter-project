@@ -1,11 +1,14 @@
-import { z } from 'zod';
+import * as yup from 'yup';
 
-export const nuxtEnvSchema = z.object({
-  NUXT_PUBLIC_API_BASE_URL: z.string().default('https://api.example.com'),
-  NODE_ENV: z.enum(['development', 'staging', 'production', 'test']).default('development'),
+export const nuxtEnvSchema = yup.object({
+  NUXT_PUBLIC_API_BASE_URL: yup.string().default('https://api.example.com'),
+  NODE_ENV: yup
+    .string()
+    .oneOf(['development', 'staging', 'production', 'test'] as const)
+    .default('development'),
 });
 
-export type NuxtEnv = z.infer<typeof nuxtEnvSchema>;
+export type NuxtEnv = yup.InferType<typeof nuxtEnvSchema>;
 
 /**
  * Validates Nuxt environment variables (process.env) at startup.
@@ -15,20 +18,22 @@ export function validateNuxtEnv(
     globalThis as unknown as { process?: { env?: Record<string, unknown> } }
   ).process?.env ?? {}) as Record<string, unknown>
 ): NuxtEnv {
-  const result = nuxtEnvSchema.safeParse(rawEnv);
+  try {
+    return nuxtEnvSchema.validateSync(rawEnv, {
+      abortEarly: false,
+      stripUnknown: true,
+    });
+  } catch (error) {
+    if (!(error instanceof yup.ValidationError)) throw error;
 
-  if (!result.success) {
-    const formattedErrors = result.error.issues
-      .map((err) => `  ✖ ${err.path.join('.')}: ${err.message}`)
-      .join('\n');
+    const formattedErrors = error.inner.map((err) => `  ✖ ${err.path}: ${err.message}`).join('\n');
 
     const banner = `\n==============================================================\n❌ [STARTUP CONFIG ERROR] Invalid or missing Nuxt Environment Variables:\n${formattedErrors}\n==============================================================\n`;
     // eslint-disable-next-line no-console
     console.error(banner);
     throw new Error(
-      `[EnvValidationFailed]: Ensure all required environment variables are set in your local .env file.\n${formattedErrors}`
+      `[EnvValidationFailed]: Ensure all required environment variables are set in your local .env file.\n${formattedErrors}`,
+      { cause: error }
     );
   }
-
-  return result.data;
 }
