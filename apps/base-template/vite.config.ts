@@ -2,6 +2,7 @@ import { fileURLToPath, URL } from 'node:url';
 import { defineConfig, type Plugin } from 'vite';
 import vue from '@vitejs/plugin-vue';
 import tailwindcss from '@tailwindcss/vite';
+import { visualizer } from 'rollup-plugin-visualizer';
 import { generateLocaleTypes } from './scripts/generate-locale-types.ts';
 
 const getManualChunks = (id: string): string | undefined => {
@@ -50,6 +51,19 @@ const localeTypesPlugin = (): Plugin => ({
   },
 });
 
+/** `pnpm analyze` sets ANALYZE: the build then writes and opens a treemap of the bundle (stats.html). */
+const analyzePlugins = (): Plugin[] =>
+  process.env.ANALYZE
+    ? [
+        visualizer({
+          filename: 'stats.html',
+          gzipSize: true,
+          brotliSize: true,
+          open: true,
+        }) as Plugin,
+      ]
+    : [];
+
 export default defineConfig(() => {
   // const env = loadEnv(mode, process.cwd(), '');
 
@@ -86,7 +100,7 @@ export default defineConfig(() => {
       strictPort: false,
     },
 
-    plugins: [localeTypesPlugin(), vue(), tailwindcss()],
+    plugins: [localeTypesPlugin(), vue(), tailwindcss(), ...analyzePlugins()],
 
     resolve: {
       alias: {

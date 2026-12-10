@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 export const viteEnvSchema = z.object({
-  VITE_API_BASE_URL: z.string({ required_error: 'VITE_API_BASE_URL is required' }),
+  VITE_API_BASE_URL: z.string({ error: 'VITE_API_BASE_URL is required' }),
   VITE_APP_TITLE: z.string().default('Vue Monorepo Application'),
   VITE_APP_ENV: z.enum(['development', 'staging', 'production', 'test']).default('development'),
   VITE_DEFAULT_LOCALE: z.enum(['en', 'ar']).default('en'),
@@ -26,7 +26,7 @@ export function validateViteEnv<T extends z.ZodRawShape = Record<string, never>>
   const result = schema.safeParse(rawEnv);
 
   if (!result.success) {
-    const formattedErrors = result.error.errors
+    const formattedErrors = result.error.issues
       .map((err) => `  ✖ ${err.path.join('.')}: ${err.message}`)
       .join('\n');
 

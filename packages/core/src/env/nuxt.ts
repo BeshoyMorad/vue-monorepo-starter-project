@@ -18,7 +18,7 @@ export function validateNuxtEnv(
   const result = nuxtEnvSchema.safeParse(rawEnv);
 
   if (!result.success) {
-    const formattedErrors = result.error.errors
+    const formattedErrors = result.error.issues
       .map((err) => `  ✖ ${err.path.join('.')}: ${err.message}`)
       .join('\n');
 

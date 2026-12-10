@@ -103,16 +103,12 @@ export default defineNuxtConfig({
 
   // Localization configuration via @nuxtjs/i18n
   i18n: {
-    bundle: {
-      optimizeTranslationDirective: false,
-    },
-    restructureDir: false,
+    restructureDir: '.',
     locales: [
       { code: 'en', name: 'English', file: 'en.ts', dir: 'ltr' },
       { code: 'ar', name: 'العربية', file: 'ar.ts', dir: 'rtl' },
     ],
     defaultLocale: 'en',
-    lazy: false,
     langDir: 'locales',
     strategy: 'prefix_except_default',
     detectBrowserLanguage: false,

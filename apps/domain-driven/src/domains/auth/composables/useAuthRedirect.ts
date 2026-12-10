@@ -1,6 +1,6 @@
 import { useSessionStorage } from '@vueuse/core';
-import router from '@/app/router';
-import { paths } from '@/app/router/paths';
+import router from '@/router';
+import { paths } from '@/router/paths';
 
 export const REDIRECT_URL_KEY = 'redirect_url';
 
@@ -21,7 +21,7 @@ export const useAuthRedirect = () => {
     savedUrl.value = null;
   };
 
-  const handleRedirect = (routeName: string = paths.admin.dashboard) => {
+  const handleRedirect = (routeName: string = paths.admin.root) => {
     const url = savedUrl.value;
     if (url) {
       router.push(url);

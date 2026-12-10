@@ -14,7 +14,7 @@
     "./*": "./src/*"
   },
   "dependencies": {
-    "dayjs": "^1.11.21"
+    "dayjs": "^1.11.23"
   },
   "peerDependencies": {
     "vue": "^3.5.0"
@@ -22,6 +22,6 @@
   "devDependencies": {
     "@workspace/tsconfig": "workspace:*",
     "typescript": "~6.0.3",
-    "vue": "^3.5.35"
+    "vue": "3.5.47"
   }
 }

@@ -38,6 +38,14 @@
   });
 
   const modelValue = defineModel<IsMultiple extends true ? Value[] : Value>();
+  // The combobox types its model on its own generics. Bridging through the plain reka-ui value
+  // type keeps this component compiling on every vue-tsc, without changing what is stored.
+  const comboboxModel = computed({
+    get: () => modelValue.value as AcceptableValue | AcceptableValue[] | undefined,
+    set: (value) => {
+      modelValue.value = value as typeof modelValue.value;
+    },
+  });
   const baseSlots = useBaseSlots();
   const attrs = useAttrs();
   const attrId = computed(() => (typeof attrs.id === 'string' ? attrs.id : undefined));
@@ -57,7 +65,7 @@
 
     <template #default="{ componentField }">
       <UICombobox
-        v-model="modelValue"
+        v-model="comboboxModel"
         v-bind="{ ...$attrs, ...componentField }"
         :options="options"
         :option-label="optionLabel"

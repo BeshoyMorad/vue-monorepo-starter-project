@@ -1,5 +1,5 @@
-import router from '@/app/router';
-import { paths } from '@/app/router/paths';
+import router from '@/router';
+import { paths } from '@/router/paths';
 import { defineStore } from 'pinia';
 import { StorageSerializers, useLocalStorage } from '@vueuse/core';
 import { queryClient } from '@workspace/core/lib/query-client';

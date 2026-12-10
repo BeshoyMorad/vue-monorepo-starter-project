@@ -52,12 +52,7 @@ export interface TableStateReturn<TFilters extends object = object> {
 // ── Data & Fetch Common Types ────────────────────────────────────────────────
 
 export type DataTableState =
-  | 'loading'
-  | 'empty'
-  | 'search-empty'
-  | 'filtered-empty'
-  | 'success'
-  | 'error';
+  'loading' | 'empty' | 'search-empty' | 'filtered-empty' | 'success' | 'error';
 
 export type InfiniteScrollDataState = DataTableState;
 

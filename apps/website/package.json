@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "nuxt dev",
     "build": "nuxt build",
+    "analyze": "nuxt analyze",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
@@ -14,22 +15,22 @@
     "lint": "eslint ."
   },
   "dependencies": {
-    "@nuxtjs/i18n": "^9.5.6",
+    "@nuxtjs/i18n": "^10.8.0",
     "@pinia/nuxt": "^0.11.3",
-    "@tailwindcss/vite": "^4.3.0",
-    "@tanstack/vue-query": "^5.100.14",
+    "@tailwindcss/vite": "^4.3.5",
+    "@tanstack/vue-query": "^5.108.7",
     "@workspace/core": "workspace:*",
     "@workspace/locales": "workspace:*",
     "@workspace/ui": "workspace:*",
-    "nuxt": "^3.16.0",
+    "nuxt": "^3.21.11",
     "pinia": "^3.0.4",
-    "tailwindcss": "^4.3.0",
-    "vue": "^3.5.35"
+    "tailwindcss": "^4.3.5",
+    "vue": "3.5.47"
   },
   "devDependencies": {
     "@workspace/eslint-config": "workspace:*",
     "@workspace/tsconfig": "workspace:*",
     "typescript": "~6.0.3",
-    "vue-tsc": "^3.3.3"
+    "vue-tsc": "^3.4.1"
   }
 }

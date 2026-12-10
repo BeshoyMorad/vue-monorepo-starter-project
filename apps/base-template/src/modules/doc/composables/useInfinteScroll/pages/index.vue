@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { USE_DATA_INFINITE_SCROLL_DOM } from '../constants/constants.ts';
+  import { USE_DATA_INFINITE_SCROLL_DOM } from '../constants/constants';
   import UseInfiniteScrollImport from './useInfiniteScrollImport.vue';
   import UseInfiniteScrollDefination from './useInfiniteScrollDefination.vue';
   import UseInfiniteScrollOffset from './useInfiniteScrollOffset.vue';

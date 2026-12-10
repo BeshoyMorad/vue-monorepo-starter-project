@@ -11,6 +11,9 @@
     "type-check": {
       "dependsOn": ["^type-check"]
     },
+    "test:unit": {
+      "dependsOn": ["^test:unit"]
+    },
     "dev": {
       "cache": false,
       "persistent": true

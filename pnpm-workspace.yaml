@@ -3,9 +3,13 @@ packages:
   - 'packages/*'
 
 overrides:
-  vue: 3.5.35
+  vue: 3.5.47
+  tar: ^8.1.7
 
 allowBuilds:
   esbuild: true
   msw: true
   vue-demi: true
+
+minimumReleaseAgeExclude:
+  - tar@8.1.7
