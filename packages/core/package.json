@@ -40,8 +40,7 @@
     "vue-router": "^5.6.1",
     "vue-sonner": "^2.0.9",
     "yup": "^1.7.1",
-    "ziggy-js": "^2.7.0",
-    "zod": "^4.6.7"
+    "ziggy-js": "^2.7.0"
   },
   "devDependencies": {
     "@vue/test-utils": "^2.6.0",

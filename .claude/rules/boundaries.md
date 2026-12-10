@@ -12,4 +12,3 @@ paths:
 - `packages/core` keeps `"sideEffects": false`. `packages/ui` keeps `"sideEffects": ["**/*.css"]` so global styles survive tree-shaking.
 - `apps/domain-driven` follows `app → domains → core → shared` inside its `src/`, and a domain never imports another domain.
 - When code is needed by two apps, move the generic part into the right package and update both apps. Do not copy it.
-- Known leak: `packages/core/src/composables/useFormMedia.ts` imports `@/types/media`. Do not add similar imports.

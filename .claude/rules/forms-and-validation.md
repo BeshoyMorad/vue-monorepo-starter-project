@@ -7,7 +7,7 @@ paths:
 
 # Forms and validation
 
-- The apps use **vee-validate with yup**, not zod (zod is only for env validation in `@workspace/core/env`). Wire forms with `useForm({ validationSchema: toTypedSchema(schema) })`, where `useForm` comes from `vee-validate` and `toTypedSchema` from `@vee-validate/yup`.
+- The apps use **vee-validate with yup**; yup is the only validation library, env validation in `@workspace/core/env` included. Wire forms with `useForm({ validationSchema: toTypedSchema(schema) })`, where `useForm` comes from `vee-validate` and `toTypedSchema` from `@vee-validate/yup`.
 - Schemas live in `modules/<feature>/schemas/<name>.schema.ts`. Export `schema` and a form type derived from it:
 
   ```ts
