@@ -112,7 +112,29 @@ pnpm format
 
 # Run TypeScript type checking across apps and packages
 pnpm type-check
+
+# Everything in one go: format check, lint, type-check, build, audit and trivy scan.
+# Read-only; --fix formats and fixes lint first, --fast skips build, audit and scan.
+pnpm verify
+
+# Dependency audit (high and critical) and trivy scan (vulnerabilities and secrets)
+pnpm audit:deps
+pnpm scan
+
+# Bundle treemap of one app (opens stats.html; website runs `nuxt analyze`)
+pnpm analyze:base
+pnpm analyze:domain
+pnpm analyze:website
 ```
+
+### Checks and git hooks
+
+`pnpm install` turns on the git hooks (husky):
+
+- **pre-commit:** lint-staged on the staged files, then `pnpm type-check` and a trivy secret scan.
+- **pre-push:** `pnpm verify`, then the unit tests (`turbo run test:unit -- --run --passWithNoTests`).
+
+`verify` skips a step it cannot run (offline, trivy not installed, no such script) and lists it as skipped; a skip is not a pass. The scan needs trivy: `brew install trivy`. Bypass the hooks only on purpose, for example `HUSKY=0 git push`.
 
 ---
 
